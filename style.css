@@ -14,9 +14,11 @@ header, footer {
     border-radius: 14px;
 }
 header h1 { margin-top: 0; color: #ffd166; }
+
+/* Навігаційне меню (Спискове меню сайту) */
 nav ul {
-    list-style: none;
-    display: flex;
+    list-style: none; /* 1. Прибрати маркери списку */
+    display: flex;     /* 2. Горизонтальний порядок */
     flex-wrap: wrap;
     gap: 12px;
     padding: 0;
@@ -28,8 +30,13 @@ nav a {
     background: #39458b;
     padding: 9px 14px;
     border-radius: 8px;
+    transition: background-color 0.3s ease;
 }
+
+/* 3. Реакція на наведення миші (hover) та натискання (active) */
 nav a:hover { background: #5968c2; }
+nav a:active { background: #252d5b; }
+
 .layout {
     display: flex;
     gap: 20px;
@@ -52,7 +59,212 @@ h2 { color: #ffd166; }
 }
 img { max-width: 100%; border-radius: 12px; }
 footer { text-align: center; color: #c6cbed; }
+
+/* Адаптивність для мобільних пристроїв */
 @media (max-width: 700px) {
     .layout { flex-direction: column; }
     aside, main { width: 100%; }
+}
+.status-box {
+    background: #252d5b;
+    border: 1px solid #39458b;
+    border-radius: 10px;
+    padding: 12px;
+    margin: 12px 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.planet-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.planet-btn {
+    background: #252d5b;
+    color: #f2f4ff;
+    border: 1px solid #4957a8;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.12s ease;
+}
+
+.planet-btn:hover {
+    background: #39458b;
+}
+
+.planet-btn.active-planet {
+    background: #ffd166;
+    color: #0b1026;
+    border-color: #ffd166;
+    font-weight: bold;
+}
+
+.orbit-stage {
+    position: relative;
+    height: 300px;
+    background: radial-gradient(circle at center, #1c2558 0%, #090d20 78%);
+    border: 1px solid #4957a8;
+    border-radius: 14px;
+    margin: 16px 0;
+    overflow: hidden;
+    cursor: crosshair;
+}
+
+.starfield {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.star-dot {
+    position: absolute;
+    border-radius: 50%;
+    background: #ffffff;
+    animation: twinkle 2.6s infinite ease-in-out alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.25; transform: scale(0.85); }
+    to { opacity: 0.95; transform: scale(1.15); }
+}
+
+.orbit-ring {
+    position: absolute;
+    width: 196px;
+    height: 196px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 1px dashed rgba(255, 209, 102, 0.45);
+    border-radius: 50%;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.orbit-ring.hidden-ring {
+    opacity: 0;
+}
+
+.sun-body {
+    position: absolute;
+    width: 42px;
+    height: 42px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle at 35% 35%, #fff8d6, #ffd166 55%, #f77f00);
+    border-radius: 50%;
+    box-shadow: 0 0 26px rgba(255, 209, 102, 0.85);
+    pointer-events: none;
+}
+
+.orbit-pivot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.planet-node {
+    position: absolute;
+    top: -22px;
+    left: 76px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4ea8de, #48bfe3);
+    color: #0b1026;
+    font-size: 10px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 14px rgba(72, 191, 227, 0.65);
+}
+
+.moon-pivot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+}
+
+.moon-node {
+    position: absolute;
+    top: -5px;
+    left: 30px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+}
+
+.trail-dot {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 209, 102, 0.55);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    animation: fadeTrail 0.7s linear forwards;
+}
+
+@keyframes fadeTrail {
+    from { opacity: 0.75; transform: translate(-50%, -50%) scale(1); }
+    to { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+}
+
+.click-pulse {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 2px solid #ffd166;
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    animation: pulseRing 0.6s ease-out forwards;
+}
+
+@keyframes pulseRing {
+    from { opacity: 1; transform: translate(-50%, -50%) scale(0.4); }
+    to { opacity: 0; transform: translate(-50%, -50%) scale(3.2); }
+}
+
+.controls-panel {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.controls-panel button {
+    background: #39458b;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.15s ease;
+}
+
+.controls-panel button:hover {
+    background: #5968c2;
+    transform: translateY(-1px);
+}
+
+.controls-panel button:active {
+    background: #252d5b;
+    transform: translateY(0);
 }

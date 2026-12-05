@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Анімація орбіт — Лабораторна робота №5</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrapper">
+<header>
+<h1>Анімація руху планет</h1>
+
+<nav>
+<ul>
+<li><a href="index.html">Головна</a></li>
+<li><a href="inner.html">Планети земної групи</a></li>
+<li><a href="giants.html">Планети-гіганти</a></li>
+<li><a href="animation.html">JS Анімація</a></li>
+<li><a href="about.html">Про сайт</a></li>
+</ul>
+</nav>
+
+</header>
+<div class="layout">
+<aside>
+<h3>Керування та стан</h3>
+<p>Керуй орбітальним рухом, обертанням та супутником за допомогою кнопок нижче.</p>
+<div class="status-box" id="statusInfo">
+  <div><b>Стан:</b> зупинено</div>
+  <div><b>Об'єкт:</b> Земля</div>
+  <div><b>Напрямок:</b> прямий</div>
+  <div><b>Швидкість:</b> 1.0x</div>
+  <div><b>Обертів:</b> 0</div>
+</div>
+<div class="planet-switch">
+  <button type="button" class="planet-btn active-planet" data-planet="earth">Земля</button>
+  <button type="button" class="planet-btn" data-planet="mars">Марс</button>
+  <button type="button" class="planet-btn" data-planet="jupiter">Юпітер</button>
+</div>
+</aside>
+<main>
+
+<h2>Інтерактивна орбітальна модель на JavaScript</h2>
+<p>Планета рухається по орбіті навколо зорі, обертається навколо осі, а поруч рухається супутник. Клікни по сцені, щоб створити спалах.</p>
+
+<div class="orbit-stage" id="orbitStage">
+  <div class="starfield" id="starfield"></div>
+  <div class="orbit-ring" id="orbitRing"></div>
+  <div class="sun-body" title="Зоря"></div>
+  <div class="orbit-pivot" id="orbitPivot">
+    <div class="planet-node" id="planetNode">
+      <span id="planetLabel">Земля</span>
+      <div class="moon-pivot" id="moonPivot">
+        <div class="moon-node" id="moonNode"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="controls-panel">
+  <button type="button" id="btnStart">Старт</button>
+  <button type="button" id="btnPause">Пауза</button>
+  <button type="button" id="btnReset">Скинути</button>
+  <button type="button" id="btnReverse">Реверс</button>
+  <button type="button" id="btnSlower">Повільніше</button>
+  <button type="button" id="btnFaster">Швидше</button>
+  <button type="button" id="btnTrail">Слід: УВІМК</button>
+</div>
+
+</main>
+</div>
+<footer>
+<p>2026 Сайт про планети Сонячної системи</p>
+</footer>
+</div>
+
+<script src="animation.js"></script>
+</body>
+</html>
